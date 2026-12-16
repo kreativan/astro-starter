@@ -1,0 +1,16 @@
+---
+// Controller: the blog page and its posts for the language.
+import { getCollection, getEntry } from "astro:content";
+import Template from "@src/templates/blog.astro";
+import { DEFAULT_LANG, langPaths } from "@src/lib/i18n";
+
+export const getStaticPaths = langPaths;
+
+const { lang = DEFAULT_LANG } = Astro.params;
+const page = await getEntry("pages", `${lang}/blog`);
+const posts = (await getCollection("blog", ({ id }) => id.startsWith(`${lang}/`)))
+  .sort((a, b) => a.data.sort - b.data.sort)
+  .map((post) => ({ slug: post.id.slice(lang.length + 1), ...post.data }));
+---
+
+<Template lang={lang} content={page?.data} posts={posts} />

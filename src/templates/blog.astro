@@ -1,0 +1,12 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import PageHeader from "@src/components/ui/PageHeader.astro";
+import PostList from "@src/components/blog/PostList.astro";
+
+const { lang, content, posts } = Astro.props;
+---
+
+<Layout lang={lang} title={content.meta.title} description={content.meta.description}>
+  <PageHeader {...content.header} />
+  <PostList posts={posts} lang={lang} readMore={content.readMore} />
+</Layout>

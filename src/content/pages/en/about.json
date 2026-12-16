@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "About",
+    "description": "Why this starter exists and how it is put together."
+  },
+  "header": {
+    "title": "About this starter",
+    "lead": "A small, clear base that agents and people can both work on."
+  },
+  "body": [
+    "Most starters are built for people. This one is also built for AI agents: the rules are written down in AGENTS.md, and the bigger tasks have their own skills.",
+    "Content is kept apart from code. Every page reads its text from a JSON file, so you can translate or rewrite the site without touching a component.",
+    "The result is plain Astro. Any developer can pick it up without learning a new tool."
+  ]
+}

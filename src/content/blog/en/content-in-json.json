@@ -1,0 +1,11 @@
+{
+  "sort": 1,
+  "title": "Why we keep content in JSON",
+  "description": "Text in JSON files, not in components, makes a site easier to translate and change.",
+  "date": "2026-12-10",
+  "body": [
+    "When text sits inside components, every copy change is a code change. Translating the site means copying components.",
+    "With JSON, each page has one file per language. Components only get props, so the same markup serves every language.",
+    "Agents benefit too: they know exactly where text goes, and they do not mix copy into layout code."
+  ]
+}

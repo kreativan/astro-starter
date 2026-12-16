@@ -1,0 +1,10 @@
+---
+// Paragraphs from a content array.
+const { paragraphs = [] } = Astro.props;
+---
+
+<div class="container pb-16">
+  <div class="max-w-[65ch] space-y-4 text-lg">
+    {paragraphs.map((text: string) => <p>{text}</p>)}
+  </div>
+</div>

@@ -1,0 +1,12 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import Hero from "@src/components/home/Hero.astro";
+import Features from "@src/components/home/Features.astro";
+
+const { lang, content } = Astro.props;
+---
+
+<Layout lang={lang} title={content.meta.title} description={content.meta.description}>
+  <Hero lang={lang} {...content.hero} />
+  <Features {...content.features} />
+</Layout>

@@ -1,0 +1,11 @@
+---
+// Primary button link. <Button href="/contact/">Label</Button>
+const { href } = Astro.props;
+---
+
+<a
+  href={href}
+  class="inline-block rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground no-underline transition-opacity hover:opacity-90"
+>
+  <slot />
+</a>

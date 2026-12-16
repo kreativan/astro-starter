@@ -1,24 +1,23 @@
 ---
 import { SITE_NAME } from "astro:env/server";
+import { localePath } from "@src/lib/i18n";
+
+const { lang, site, footer } = Astro.props;
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="border-t border-border py-8 text-sm text-muted-foreground">
   <div class="container">
-    <p class="footer__copy">&copy; {year} {SITE_NAME}. All rights reserved.</p>
+    <p>&copy; {year} {site.name || SITE_NAME}. {footer.rights}</p>
+    {footer.links.length > 0 && (
+      <ul class="mt-4 flex flex-wrap gap-4">
+        {footer.links.map((link: any) => (
+          <li>
+            <a href={localePath(link.href, lang)}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </footer>
-
-<style>
-  .footer {
-    padding-block: var(--space-8);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-  }
-
-  .footer__copy {
-    margin: 0;
-  }
-</style>

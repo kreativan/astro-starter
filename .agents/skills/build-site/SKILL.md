@@ -14,9 +14,14 @@ description: >-
 # Build a site
 
 The starter gives you `Layout` (head, header, `<main>`, footer), `Meta` (SEO
-tags), global tokens in `src/assets/css/global.css`, the Inter font, and env-driven
-site settings. Follow the conventions in `AGENTS.md` throughout. This skill is
-the workflow around them.
+tags), Tailwind 4 with tokens in `src/assets/css/global.css`, the Inter font,
+content collections in two languages (`/` and `/bg/`) and env-driven site
+settings. Follow the conventions in `AGENTS.md` throughout. This skill is the
+workflow around them. All copy goes in `src/content/`: follow the
+[content-structure](../content-structure/SKILL.md) skill.
+
+The demo content (home, about and blog pages, the `bg` language) is an example.
+Step 3 removes what the new site doesn't need.
 
 ## 1. Identify the mode
 
@@ -36,6 +41,8 @@ If the mode, page list or content is unclear, ask before building.
 
 - **Pages:** list every route and its sections, in order. Confirm the list with
   the user.
+- **Languages:** which ones, and which is the default (`SITE_LANG`). Confirm
+  with the user.
 - **Content:** real copy, images, links. Use placeholders only where content is
   missing, and list them in the final summary.
 - **Convert / example:** collect the source files. For a URL, read the page
@@ -44,9 +51,23 @@ If the mode, page list or content is unclear, ask before building.
 
 ## 3. Set up the project
 
-- Fill in `.env` (see `.env.example`): `SITE_URL`, `SITE_NAME`, `SITE_LANG`,
-  `SITE_DESCRIPTION`, `SITE_IMAGE`. Add new vars to the `env.schema` in
-  `astro.config.mjs` and to `.env.example`.
+- Fill in `.env` (see `.env.example`): `SITE_URL`, `SITE_LANG`, `SITE_IMAGE`.
+  Add new vars to the `env.schema` in `astro.config.mjs` and to `.env.example`.
+- Write the site name and description in `src/content/global/<lang>/site.json`,
+  per language. `SITE_NAME` and `SITE_DESCRIPTION` in `.env` are only fallbacks:
+  leave them matching the default language or empty.
+- Set the languages in `src/data/languages.json` and give each one a folder in
+  every `src/content/` collection.
+- **Remove the demo content** the site doesn't use:
+  - Pages: the JSON in `src/content/pages/<lang>/`, the controller in
+    `src/pages/[...lang]/`, the view in `src/templates/`, and their section
+    components (`src/components/home/`, `src/components/blog/`).
+  - The blog, if the site has none: `src/content/blog/`, `blog` in
+    `src/content.config.js`, `src/pages/[...lang]/blog/` and the blog views.
+  - Languages: the `bg` entry in `languages.json` and every `bg` folder in
+    `src/content/`.
+  - Menu and footer links to removed pages, in every language.
+  - Keep `ui/` components the new site still uses; delete the rest.
 - Replace `public/favicon.svg` and `public/favicon.ico` if the brand has its own.
 - Put the default social image (1200×630) in `public/og/` and point
   `SITE_IMAGE` to it.
@@ -54,23 +75,24 @@ If the mode, page list or content is unclear, ask before building.
 ## 4. Design tokens and assets
 
 **From scratch:** run the frontend-design planning pass, then write the result
-into the `:root` tokens in `src/assets/css/global.css`. Replace the starter
+into the `@theme` tokens in `src/assets/css/global.css`. Replace the starter
 values rather than adding a second set. Swap the font if the plan calls for
-it: add the files to `src/assets/fonts/`, a `@font-face` stylesheet next to
-them, import it in `Layout.astro`, and update `--font-sans`.
+it: change the entry in `fonts` in `astro.config.mjs` and the `<Font>` in
+`Layout.astro`, and point `--font-sans` at its CSS variable.
 
 **Convert / example:** reuse the original assets. Do not redraw icons, retype
 SVGs or rebuild CSS from scratch.
 
 | Source asset | Where it goes |
 |--------------|---------------|
-| Fonts | `src/assets/fonts/` + a `@font-face` CSS file imported in `Layout.astro` |
-| Colors, sizes, spacing from the source CSS | `:root` tokens in `src/assets/css/global.css`, using the source's values |
-| Base element styles | `src/assets/css/global.css` |
-| Section and component styles | Scoped `<style>` in the matching component |
+| Fonts | `fonts` in `astro.config.mjs` (Google, or `fontProviders.local()` with files in `src/assets/fonts/`) + `<Font>` in `Layout.astro` |
+| Colors, fonts, radii from the source CSS | `@theme` tokens in `src/assets/css/global.css`, using the source's values |
+| Base element styles | `@layer base` in `src/assets/css/global.css` |
+| Section and component styles | Tailwind utilities in the matching component |
 | Vendor CSS/JS (slider, lightbox…) | npm package if one exists, otherwise `public/` + Layout `styles` / `scripts` props |
 | Custom JS | `src/lib/`, imported from a component `<script>` |
-| Content images | `src/assets/` with `<Image />` from `astro:assets` |
+| Images referenced from content JSON | `public/images/`, path and alt text in the JSON |
+| Images used directly in a component (logo, decoration) | `src/assets/` with `<Image />` from `astro:assets` |
 | Images referenced by URL or CSS | `public/` |
 
 ## 5. Map the structure
@@ -87,36 +109,45 @@ about/    ...
 
 - One component per section. A section with subcomponents gets a folder.
 - A piece used in two or more sections, or on two or more pages, goes in `ui/`.
-- Repeated items are an array at the top of the component, rendered with `.map()`.
+- Repeated items are an array in the page's JSON, rendered with `.map()`.
 
 ## 6. Build page by page
 
-- Pages only compose sections: `<Layout title description image>` and the
-  section components. `Layout` already renders `<main>`.
-- Set `title`, `description` and, where it makes sense, `image` on every page.
-  Do not add meta tags anywhere else.
+- Each page is content in `src/content/pages/<lang>/`, a controller in
+  `src/pages/[...lang]/` and a view in `src/templates/`. Sections get their
+  content through props. A new collection is registered in
+  `src/content.config.js`.
+- Write `meta.title` and `meta.description` in the page's JSON, for every
+  language. The view passes them, and `image` where it makes sense, to
+  `<Layout>`. Do not add meta tags anywhere else.
 - Forms use the [submito](../submito/SKILL.md) skill.
-- Use the tokens (`var(--…)`) in component styles. A value that repeats across
-  components becomes a new token.
+- Style with Tailwind utilities and the token utilities (`bg-primary`). A value
+  that repeats across components becomes a new token in `@theme`.
 - After each page: `astro build`, then check it in the browser at desktop and
   mobile widths. For conversions, compare it side by side with the original.
 
 ## 7. Finish
 
 1. `npm run check` and `astro build` pass with no errors.
-2. Every page from step 2 exists and works on mobile. Keyboard focus is visible.
-3. Run the [project-handoff](../project-handoff/SKILL.md) skill. The build is
+2. Run the [on-page-seo](../on-page-seo/SKILL.md) checks: titles, descriptions,
+   headings, alt text, robots.txt, llms.txt and structured data.
+3. Every page from step 2 exists and works on mobile. Keyboard focus is visible.
+4. Run the [project-handoff](../project-handoff/SKILL.md) skill. The build is
    not done until its checklist passes.
 
 ## Checklist
 
 - [ ] Mode identified; `frontend-design` used only for from-scratch builds
 - [ ] Page list confirmed with the user
-- [ ] `.env`, `.env.example` and `env.schema` agree
+- [ ] Languages and the default language confirmed with the user
+- [ ] `.env`, `.env.example` and `env.schema` agree; name and description in `site.json`
+- [ ] Demo content the site doesn't use is removed: pages, blog, `bg`, menu links
 - [ ] Original assets reused (convert / example); nothing redrawn
-- [ ] Tokens live in `src/assets/css/global.css`; no repeated hard-coded values
+- [ ] Tokens live in `@theme` in `src/assets/css/global.css`; no repeated arbitrary values
 - [ ] Every section is its own component, in the right folder
-- [ ] Every page sets `title` and `description` through `Layout`
+- [ ] All copy is in `src/content/`, for every language
+- [ ] Every page has `meta.title` and `meta.description` in its JSON, in every language
+- [ ] on-page-seo checks pass
 - [ ] Placeholders listed for the user
 - [ ] `npm run check` and `astro build` pass; pages checked in the browser
 - [ ] project-handoff completed

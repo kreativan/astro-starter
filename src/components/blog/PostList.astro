@@ -1,0 +1,23 @@
+---
+import { localePath } from "@src/lib/i18n";
+
+const { posts = [], lang, readMore } = Astro.props;
+const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" });
+---
+
+<section class="pb-16">
+  <div class="container">
+    <ul class="grid max-w-[65ch] gap-8">
+      {posts.map((post: any) => (
+        <li class="border-b border-border pb-8">
+          <time class="text-sm text-muted-foreground" datetime={post.date}>{date.format(new Date(post.date))}</time>
+          <h2 class="my-2 text-xl">
+            <a class="text-foreground no-underline hover:underline" href={localePath(`/blog/${post.slug}/`, lang)}>{post.title}</a>
+          </h2>
+          <p>{post.description}</p>
+          <a class="mt-2 inline-block" href={localePath(`/blog/${post.slug}/`, lang)} aria-hidden="true" tabindex="-1">{readMore}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

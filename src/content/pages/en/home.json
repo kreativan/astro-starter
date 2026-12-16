@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "",
+    "description": "A starter for marketing sites built with AI agents: Astro, JSON content and two languages out of the box."
+  },
+  "hero": {
+    "title": "Build your site with an agent, keep it in plain Astro",
+    "lead": "All text lives in JSON files, one folder per language. Pages load it, templates lay it out, components show it.",
+    "cta": { "label": "Read the blog", "href": "/blog/" }
+  },
+  "features": {
+    "title": "What you get",
+    "items": [
+      { "title": "Content in JSON", "text": "Pages, menus and posts are JSON files in src/content/. No text in components." },
+      { "title": "Two languages", "text": "English at /, Bulgarian at /bg/. Add a language by copying a folder." },
+      { "title": "Static or server", "text": "Build a static site, or switch to server rendering with one setting." }
+    ]
+  }
+}

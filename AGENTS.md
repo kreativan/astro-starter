@@ -25,7 +25,7 @@ Site settings come from `.env` (see `.env.example`). Never commit `.env`.
 | Variable | Used for |
 |----------|----------|
 | `SITE_URL` | `site` in `astro.config.mjs`: canonical URLs, Open Graph URLs, sitemap |
-| `SITE_LANG` | `<html lang>`. Defaults to `en` |
+| `SITE_LANG` | Default language, served at `/`. Defaults to `en` |
 | `SITE_NAME` | Page titles (`Page \| Site name`), `og:site_name`, header, footer |
 | `SITE_DESCRIPTION` | Fallback meta description |
 | `SITE_IMAGE` | Fallback social image (path in `public/` or absolute URL) |
@@ -33,6 +33,18 @@ Site settings come from `.env` (see `.env.example`). Never commit `.env`.
 
 - Read site settings in components with `import { SITE_NAME } from "astro:env/server"`.
 - A new variable goes in `env.schema` in `astro.config.mjs` and in `.env.example`.
+- `name` and `description` in `src/content/global/<lang>/site.json` override `SITE_NAME` and `SITE_DESCRIPTION`.
+
+## Content
+
+All content is JSON in `src/content/`, per language, loaded as content collections (`src/content.config.js`). Load it with `getEntry` / `getCollection` from `astro:content`, ids are `<lang>/<name>`; language helpers (`localePath`, `langPaths`) are in `src/lib/i18n.js`. No user-facing text in `.astro` files. Follow the [content-structure](.agents/skills/content-structure/SKILL.md) skill.
+
+```
+src/content/global/<lang>/{site,main-menu,footer}.json
+src/content/pages/<lang>/home.json
+src/content/<collection>/<lang>/my-post.json
+src/data/languages.json
+```
 
 ## Conventions
 
@@ -58,9 +70,11 @@ src/components/home/feature-grid/FeatureGrid.astro
 src/components/home/feature-grid/Card.astro
 ```
 
-### Pages
+### Pages and templates
 
-- Pages only compose sections inside `<Layout>`. `Layout` already renders the header, `<main>` and the footer.
+- Pages are controllers: `src/pages/[...lang]/` loads content with `astro:content` and renders a view. No markup.
+- Templates are views: `src/templates/` compose sections inside `<Layout>`. No data loading. `Layout` already renders the header, `<main>` and the footer.
+- Section components get content through props.
 
 ### JavaScript
 
@@ -73,14 +87,16 @@ src/components/home/feature-grid/Card.astro
 
 ### Repeating items
 
-- For sliders, lists, and any repeated markup, define the items as an array or object at the top of the component and render them with `.map()`. Do not copy the same HTML block once per item.
+- For sliders, lists, and any repeated markup, put the items in an array in the content JSON and render them with `.map()`. Do not copy the same HTML block once per item.
 
 ## Styling
 
-- Plain CSS. Design tokens (colors, type scale, spacing, radii, motion) and base element styles live in `src/assets/css/global.css`.
-- Component styles go in the component's scoped `<style>` and use the tokens (`var(--color-primary)`). Do not hard-code a value that a token covers. A value that repeats across components becomes a new token.
+- Tailwind 4. `src/assets/css/global.css` imports Tailwind and holds the design tokens in `@theme`, the `container` utility and a few base styles. There is no `tailwind.config.js`.
+- Style with utility classes in markup. Use the token utilities (`bg-primary`, `text-muted-foreground`, `border-border`), not arbitrary colors. A value that repeats across components becomes a new token in `@theme`.
+- Use a scoped `<style>` only for what utilities can't express (keyframes, complex selectors).
+- A class list repeated across files becomes a component in `src/components/ui/` (like `Button.astro`), not an `@apply` class.
 - Wrap content in `.container` for the standard width and side padding.
-- Fonts live in `src/assets/fonts/` and are imported in `Layout.astro`.
+- Fonts use the Astro Fonts API: add them to `fonts` in `astro.config.mjs` (Google by default, `fontProviders.local()` for files in `src/assets/fonts/`), load them with `<Font cssVariable="…" />` in `Layout.astro`, and point `--font-sans` in `global.css` at the variable.
 
 ## Head and SEO
 
@@ -100,22 +116,18 @@ Before reporting work as done:
 |-------|----------|
 | [build-site](.agents/skills/build-site/SKILL.md) | Building a new site from scratch, from an example, or converting a site or URL |
 | [frontend-design](.agents/skills/frontend-design/SKILL.md) | Only when designing a new site from scratch. Ignore it when converting, following an example, or changing an existing design |
+| [content-structure](.agents/skills/content-structure/SKILL.md) | Writing content, adding a page, collection or language |
+| [on-page-seo](.agents/skills/on-page-seo/SKILL.md) | Meta copy, structured data, robots.txt, llms.txt, launch and SEO reviews |
 | [submito](.agents/skills/submito/SKILL.md) | Adding or fixing a form |
-| [plain-voice](.agents/skills/plain-voice/SKILL.md) | Writing or rewriting any text people read: page copy, headlines, buttons, meta descriptions, emails, docs |
 | [project-handoff](.agents/skills/project-handoff/SKILL.md) | After the build is done, or after a large redesign |
 
 Skills live in `.agents/skills/`. `.claude/skills` is a symlink to it, so edit only `.agents/skills/`.
 
 ## Finishing a build
 
-When every page is built and `astro build` passes, the build is not done yet. Run the [project-handoff](.agents/skills/project-handoff/SKILL.md) skill. It covers:
+When every page is built and `astro build` passes, run the [project-handoff](.agents/skills/project-handoff/SKILL.md) skill. It writes a short `DESIGN.md` and `/guidelines/` page with the base primitives (colors, type, space, surfaces) and rewrites this file.
 
-- Writing `DESIGN.md`: the site's style (colors, type, space, surfaces, motion), its few shared building blocks, and recipes for a new page and a new section.
-- Building the internal style guide at `src/pages/guidelines/`, with its chapters in `src/components/guidelines/`. It shows the same thing live, so new pages and sections match the site.
-- Creating project skills for repeatable, project-specific tasks, when they are needed.
-- Rewriting this file (`AGENTS.md`) so it describes the finished project.
-
-Do not report the project as finished until the handoff checklist passes.
+Do not report the project as finished until then.
 
 ## Documentation
 

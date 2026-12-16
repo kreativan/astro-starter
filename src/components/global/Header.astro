@@ -1,45 +1,71 @@
 ---
 import { SITE_NAME } from "astro:env/server";
+import { LANGUAGES, localePath, switchLang } from "@src/lib/i18n";
+
+const { lang, site, menu } = Astro.props;
+const trim = (path: string) => path.replace(/\/$/, "") || "/";
+
+const items = menu.items.map((item: any) => {
+  const href = localePath(item.href, lang);
+  return {
+    ...item,
+    href,
+    current: trim(href) === trim(Astro.url.pathname) ? "page" : undefined,
+  };
+});
+
+const languages = LANGUAGES.map(({ code, name }) => ({
+  code,
+  name,
+  href: switchLang(Astro.url.pathname, code),
+}));
 ---
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a
+  class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-background focus:px-4 focus:py-2"
+  href="#main"
+>
+  {site.skipLink}
+</a>
 
-<header class="header">
-  <div class="container header__inner">
-    <a class="header__logo" href="/">{SITE_NAME}</a>
+<header class="border-b border-border">
+  <div class="container flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
+    <a class="font-bold text-foreground no-underline" href={localePath("/", lang)}>
+      {site.name || SITE_NAME}
+    </a>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <nav aria-label={menu.label}>
+        <ul class="flex flex-wrap items-center gap-4">
+          {items.map((item: any) => (
+            <li>
+              <a class="aria-[current]:font-bold" href={item.href} aria-current={item.current}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {languages.length > 1 && (
+        <nav class="border-l border-border pl-8" aria-label={menu.languageLabel}>
+          <ul class="flex flex-wrap items-center gap-4">
+            {languages.map((l) => (
+              <li>
+                <a
+                  class="text-sm tracking-wide aria-[current]:font-bold"
+                  href={l.href}
+                  hreflang={l.code}
+                  lang={l.code}
+                  aria-current={l.code === lang ? "true" : undefined}
+                  aria-label={l.name}
+                  title={l.name}
+                >
+                  {l.code.toUpperCase()}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
   </div>
 </header>
-
-<style>
-  .skip-link {
-    position: absolute;
-    top: var(--space-2);
-    left: var(--space-2);
-    z-index: 100;
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-bg);
-    border-radius: var(--radius-sm);
-    transform: translateY(-200%);
-  }
-
-  .skip-link:focus {
-    transform: none;
-  }
-
-  .header {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 4rem;
-  }
-
-  .header__logo {
-    font-weight: 700;
-    color: var(--color-text);
-    text-decoration: none;
-  }
-</style>

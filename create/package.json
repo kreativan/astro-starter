@@ -1,6 +1,6 @@
 {
   "name": "create-agentic-astro-website",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Create a new site from the Agentic Astro Website starter: Astro 7, agent-ready AGENTS.md and skills.",
   "type": "module",
   "bin": {

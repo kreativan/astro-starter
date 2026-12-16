@@ -1,7 +1,8 @@
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import { loadEnv } from "vite";
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 
 // Config can't import astro:env, so read the values it needs from .env directly
 const { ASTRO_SSR, SITE_URL } = loadEnv(process.env, process.cwd(), "");
@@ -15,6 +16,25 @@ export default defineConfig({
     enabled: false
   },
 
+  // Tailwind 4: imported in src/assets/css/global.css
+  vite: {
+    plugins: [tailwindcss()],
+  },
+
+  // Downloaded at build time and served from the site. Used as var(--font-inter)
+  // in src/assets/css/global.css, loaded with <Font> in Layout.astro.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Inter",
+      cssVariable: "--font-inter",
+      weights: ["100 900"],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
+
   env: {
     schema: {
       SITE_LANG: envField.string({ context: 'server', access: 'public', default: 'en' }),
@@ -24,10 +44,12 @@ export default defineConfig({
     },
   },
 
-  integrations: [sitemap({
-    filter: (page) => {
-      const exclude = ['/guidelines/'];
-      return !exclude.some(path => page.includes(path));
-    }
-  })],
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const exclude = ['/guidelines/'];
+        return !exclude.some(path => page.includes(path));
+      },
+    }),
+  ],
 });

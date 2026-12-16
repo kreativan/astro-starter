@@ -3,6 +3,7 @@
  * Page layout: <head>, header, <main> and footer. Pages render only their sections inside it.
  *
  * <Layout
+ *    lang={lang}                  // defaults to DEFAULT_LANG
  *    title="Page Title"
  *    description="Page Description"
  *    image="/og/page.jpg"
@@ -17,14 +18,17 @@
  * title, description, image, canonical, type and noindex are passed to Meta.astro.
  */
 
-import "@src/assets/fonts/inter.css";
 import "@src/assets/css/global.css";
-import { SITE_LANG } from "astro:env/server";
+import { getEntry } from "astro:content";
+import { Font } from "astro:assets";
+
 import Meta from "@src/components/global/Meta.astro";
 import Header from "@src/components/global/Header.astro";
 import Footer from "@src/components/global/Footer.astro";
+import { DEFAULT_LANG } from "@src/lib/i18n";
 
 const {
+  lang = DEFAULT_LANG,
   title,
   description,
   image,
@@ -34,30 +38,44 @@ const {
   styles = [],
   noindex,
 } = Astro.props;
+
+const [site, menu, footer] = (
+  await Promise.all([
+    getEntry("global", `${lang}/site`),
+    getEntry("global", `${lang}/main-menu`),
+    getEntry("global", `${lang}/footer`),
+  ])
+).map((entry) => entry?.data);
 ---
 
-<html lang={SITE_LANG}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin", style: "normal" }]} />
 
     <Meta
       title={title}
-      description={description}
+      description={description || site.description || undefined}
+      siteName={site.name || undefined}
       image={image}
       canonical={canonical}
       type={type}
       noindex={noindex}
     />
 
-    {styles.map((style: string) => <link rel="stylesheet" href={style} />)}
-    {scripts.map((script: string) => <script is:inline src={script} defer />)}
+    {styles.map((style: string) => (
+      <link rel="stylesheet" href={style} />
+    ))}
+    {scripts.map((script: string) => (
+      <script is:inline src={script} defer />
+    ))}
   </head>
   <body>
-    <Header />
+    <Header lang={lang} site={site} menu={menu} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} site={site} footer={footer} />
   </body>
 </html>

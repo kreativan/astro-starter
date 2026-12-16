@@ -1,0 +1,11 @@
+{
+  "sort": 2,
+  "title": "Adding a language in three steps",
+  "description": "How to add a third language to this starter.",
+  "date": "2026-12-14",
+  "body": [
+    "First, add the language to src/data/languages.json with its code and name.",
+    "Second, copy the en folders in src/content/global, src/content/pages and each collection to the new code.",
+    "Third, translate the values. Keys and file names stay the same. Run the build: a missing file stops it and names the path."
+  ]
+}

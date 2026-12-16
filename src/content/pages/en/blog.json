@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Blog",
+    "description": "Notes on building sites with Astro and AI agents."
+  },
+  "header": {
+    "title": "Blog",
+    "lead": "Notes on building sites with Astro and AI agents."
+  },
+  "readMore": "Read more",
+  "back": "All posts"
+}

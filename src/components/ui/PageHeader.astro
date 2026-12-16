@@ -1,0 +1,11 @@
+---
+const { title, lead } = Astro.props;
+---
+
+<header class="pt-16 pb-8">
+  <div class="container">
+    <h1 class="text-3xl md:text-5xl">{title}</h1>
+    {lead && <p class="mt-4 max-w-[60ch] text-lg text-muted-foreground">{lead}</p>}
+    <div class="mt-4 empty:hidden"><slot /></div>
+  </div>
+</header>

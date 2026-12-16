@@ -1,19 +1,14 @@
 ---
-import { SITE_NAME } from "astro:env/server";
+import Button from "@src/components/ui/Button.astro";
+import { localePath } from "@src/lib/i18n";
+
+const { title, lead, cta, lang } = Astro.props;
 ---
 
-<section class="hero">
+<section class="py-16 md:py-24">
   <div class="container">
-    <h1 class="hero__title">{SITE_NAME}</h1>
+    <h1 class="max-w-[20ch] text-4xl md:text-6xl">{title}</h1>
+    {lead && <p class="mt-4 mb-8 max-w-[60ch] text-lg text-muted-foreground md:text-xl">{lead}</p>}
+    {cta && <Button href={localePath(cta.href, lang)}>{cta.label}</Button>}
   </div>
 </section>
-
-<style>
-  .hero {
-    padding-block: var(--space-24);
-  }
-
-  .hero__title {
-    font-size: var(--font-size-3xl);
-  }
-</style>
