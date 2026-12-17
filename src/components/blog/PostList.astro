@@ -10,7 +10,7 @@ const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" });
     <ul class="grid max-w-[65ch] gap-8">
       {posts.map((post: any) => (
         <li class="border-b border-border pb-8">
-          <time class="text-sm text-muted-foreground" datetime={post.date}>{date.format(new Date(post.date))}</time>
+          <time class="text-sm text-muted-foreground" datetime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
           <h2 class="my-2 text-xl">
             <a class="text-foreground no-underline hover:underline" href={localePath(`/blog/${post.slug}/`, lang)}>{post.title}</a>
           </h2>

@@ -33,14 +33,18 @@ Site settings come from `.env` (see `.env.example`). Never commit `.env`.
 
 - Read site settings in components with `import { SITE_NAME } from "astro:env/server"`.
 - A new variable goes in `env.schema` in `astro.config.mjs` and in `.env.example`.
-- `name` and `description` in `src/content/global/<lang>/site.json` override `SITE_NAME` and `SITE_DESCRIPTION`.
+- `name` and `description` in `src/content/site/<lang>.json` override `SITE_NAME` and `SITE_DESCRIPTION`.
 
 ## Content
 
-All content is JSON in `src/content/`, per language, loaded as content collections (`src/content.config.js`). Load it with `getEntry` / `getCollection` from `astro:content`, ids are `<lang>/<name>`; language helpers (`localePath`, `langPaths`) are in `src/lib/i18n.js`. No user-facing text in `.astro` files. Follow the [content-structure](.agents/skills/content-structure/SKILL.md) skill.
+All content is JSON in `src/content/`, per language, validated by the schemas in `src/lib/schemas.js`. Load it only through `src/lib/content.js` (`getPage("home", lang)`, `getMenu("main", lang)`, `getEntries("blog", lang)`, ...: name first, language last), never from `astro:content` directly. Language helpers (`localePath`, `langPaths`) are in `src/lib/i18n.js`. No user-facing text in `.astro` files. Follow the [content-structure](.agents/skills/content-structure/SKILL.md) skill.
+
+The content shape is kept flat so the site can move to the EmDash CMS by rewriting `src/lib/content.js` only. Keep to the shape rules in the content-structure skill.
 
 ```
-src/content/global/<lang>/{site,main-menu,footer}.json
+src/content/site/<lang>.json
+src/content/strings/<lang>.json
+src/content/menus/<lang>/{main,footer}.json
 src/content/pages/<lang>/home.json
 src/content/<collection>/<lang>/my-post.json
 src/data/languages.json
@@ -72,8 +76,8 @@ src/components/home/feature-grid/Card.astro
 
 ### Pages and templates
 
-- Pages are controllers: `src/pages/[...lang]/` loads content with `astro:content` and renders a view. No markup.
-- Templates are views: `src/templates/` compose sections inside `<Layout>`. No data loading. `Layout` already renders the header, `<main>` and the footer.
+- Pages are controllers: `src/pages/[...lang]/` loads content with `src/lib/content.js` and renders a view. No markup.
+- Templates are views: `src/templates/` render the page's `sections` with `<Sections>` inside `<Layout>`. No data loading. `Layout` already renders the header, `<main>` and the footer.
 - Section components get content through props.
 
 ### JavaScript
@@ -119,6 +123,7 @@ Before reporting work as done:
 | [content-structure](.agents/skills/content-structure/SKILL.md) | Writing content, adding a page, collection or language |
 | [on-page-seo](.agents/skills/on-page-seo/SKILL.md) | Meta copy, structured data, robots.txt, llms.txt, launch and SEO reviews |
 | [submito](.agents/skills/submito/SKILL.md) | Adding or fixing a form |
+| [add-emdash](.agents/skills/add-emdash/SKILL.md) | Only when the user asks to add the EmDash CMS (admin for editors) |
 | [project-handoff](.agents/skills/project-handoff/SKILL.md) | After the build is done, or after a large redesign |
 
 Skills live in `.agents/skills/`. `.claude/skills` is a symlink to it, so edit only `.agents/skills/`.

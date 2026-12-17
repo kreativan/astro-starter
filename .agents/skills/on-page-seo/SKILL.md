@@ -19,13 +19,14 @@ and `src/components/global/Meta.astro`.
 
 | Piece | Where | Source |
 |-------|-------|--------|
-| `<title>` as `Page \| Site name` | `Meta.astro` | `meta.title` in the page JSON, `name` in `site.json` |
-| Meta description | `Meta.astro` | `meta.description`, else `site.json` `description`, else `SITE_DESCRIPTION` |
+| `<title>` as `Page \| Site name` | `Meta.astro` | `title` in the page JSON, `name` in `site/<lang>.json` |
+| Meta description | `Meta.astro` | `description` in the page JSON, else in `site/<lang>.json`, else `SITE_DESCRIPTION` |
 | Canonical URL | `Meta.astro` | `SITE_URL` + the path |
 | `hreflang` + `x-default` | `Meta.astro` | `src/data/languages.json`, once there are two |
 | Open Graph + Twitter card | `Meta.astro` | title, description, `image` prop, else `SITE_IMAGE` |
 | `robots` meta | `Meta.astro` | `noindex` prop on `<Layout>` |
 | `<html lang>` | `Layout.astro` | the route's language |
+| JSON-LD | `Meta.astro` | `schema` prop on `<Layout>`; blog posts already send `BlogPosting` |
 | Sitemap | `@astrojs/sitemap` in `astro.config.mjs` | every built page; `/guidelines/` excluded |
 
 `SITE_URL` must be the real production URL before launch, or canonical, Open
@@ -37,9 +38,10 @@ Write them in the page JSON, for every language. Follow the house voice: plain
 words, no hype.
 
 ```json
-"meta": {
+{
   "title": "Pricing",
-  "description": "Three plans, billed monthly. Every plan includes support and a 14-day trial."
+  "description": "Three plans, billed monthly. Every plan includes support and a 14-day trial.",
+  "sections": []
 }
 ```
 
@@ -66,8 +68,9 @@ words, no hype.
 
 - Default: a 1200×630 image in `public/og/`, set as `SITE_IMAGE`.
 - Per page: `<Layout image="/og/pricing.jpg">`, or an image imported from
-  `src/assets/`. Blog posts can store `"image": "/og/my-post.jpg"` in their JSON
-  and pass it through the view.
+  `src/assets/`. Pages and blog posts can store
+  `"image": { "src": "/og/my-post.jpg", "alt": "..." }` in their JSON; the
+  views already pass `image.src` to `<Layout>`.
 - Keep important text away from the edges; some networks crop to a square.
 
 ## 4. Pages to keep out of search
@@ -106,28 +109,24 @@ A short Markdown map of the site for AI tools, served at `/llms.txt`. Create
 the default language, so it stays in sync:
 
 ```js
-// llms.txt: the site and its pages, from the content collections.
-import { getCollection, getEntry } from "astro:content";
+// llms.txt: the site and its pages, from the content layer.
+import { getEntries, getPages, getSite } from "@src/lib/content";
 import { DEFAULT_LANG, localePath } from "@src/lib/i18n";
 
 const url = (site, path) => new URL(localePath(path), site).href;
 
 export async function GET({ site }) {
-  const info = (await getEntry("global", `${DEFAULT_LANG}/site`))?.data ?? {};
-  const inLang = ({ id }) => id.startsWith(`${DEFAULT_LANG}/`);
-  const name = (entry) => entry.id.slice(DEFAULT_LANG.length + 1);
+  const info = (await getSite(DEFAULT_LANG)) ?? {};
 
-  const pages = (await getCollection("pages", inLang))
-    .sort((a, b) => (name(b) === "home") - (name(a) === "home"))
+  const pages = (await getPages(DEFAULT_LANG))
+    .sort((a, b) => (b.name === "home") - (a.name === "home"))
     .map((page) => {
-      const slug = name(page);
-      const path = slug === "home" ? "/" : `/${slug}/`;
-      return `- [${page.data.meta.title || info.name}](${url(site, path)}): ${page.data.meta.description}`;
+      const path = page.name === "home" ? "/" : `/${page.name}/`;
+      return `- [${page.title || info.name}](${url(site, path)}): ${page.description}`;
     });
 
-  const posts = (await getCollection("blog", inLang))
-    .sort((a, b) => a.data.sort - b.data.sort)
-    .map((post) => `- [${post.data.title}](${url(site, `/blog/${name(post)}/`)}): ${post.data.description}`);
+  const posts = (await getEntries("blog", DEFAULT_LANG))
+    .map((post) => `- [${post.title}](${url(site, `/blog/${post.slug}/`)}): ${post.description}`);
 
   const body = [
     `# ${info.name}`,
@@ -162,16 +161,9 @@ content JSON as the source, never text that isn't visible.
 Don't add `Review` or `AggregateRating` for the site's own business, and don't
 mark up content that isn't on the page. Search engines ignore it or penalize it.
 
-**One-time setup.** Add a `schema` prop to `Meta.astro`:
-
-```astro
-const { ..., schema } = Astro.props;
----
-{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-```
-
-and pass it through `Layout.astro` (`schema` in the props and on `<Meta>`).
-Then a view sets it:
+Pass a schema.org object to `<Layout schema={...}>`. `Meta.astro` writes it as
+a `<script type="application/ld+json">`. Build it in the view, from the content
+it already has. `src/templates/blog-post.astro` is the example:
 
 ```astro
 ---
@@ -182,7 +174,7 @@ const schema = {
   "@type": "BlogPosting",
   headline: content.title,
   description: content.description,
-  datePublished: content.date,
+  datePublished: content.publishedAt,
   inLanguage: lang,
   url,
   mainEntityOfPage: url,
@@ -193,8 +185,8 @@ const schema = {
 
 For several types on one page, pass `{ "@context": "https://schema.org",
 "@graph": [organization, website] }`. Store organization details (legal name,
-logo, address, phone, social profiles) in `src/content/global/<lang>/site.json`
-and read them from there.
+logo, address, phone, social profiles) in `src/content/site/<lang>.json`, add
+the fields to `site` in `src/lib/schemas.js`, and read them with `getSite(lang)`.
 
 ## 8. Languages
 

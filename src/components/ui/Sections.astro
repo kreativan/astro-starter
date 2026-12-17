@@ -1,0 +1,16 @@
+---
+/**
+ * Renders a page's sections in order. Each section's `type` picks its component.
+ *
+ * <Sections sections={content.sections} components={{ hero: Hero, features: Features }} lang={lang} />
+ *
+ * A type with no component fails the build, so a section is never dropped silently.
+ */
+const { sections = [], components, lang } = Astro.props;
+---
+
+{sections.map(({ type, ...props }: any) => {
+  const Component = components[type];
+  if (!Component) throw new Error(`No component for section type "${type}"`);
+  return <Component lang={lang} {...props} />;
+})}

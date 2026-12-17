@@ -4,13 +4,26 @@ import PageHeader from "@src/components/ui/PageHeader.astro";
 import Prose from "@src/components/ui/Prose.astro";
 import { localePath } from "@src/lib/i18n";
 
-const { lang, content, blog } = Astro.props;
-const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(content.date));
+const { lang, content, strings } = Astro.props;
+const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(content.publishedAt));
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: content.title,
+  description: content.description,
+  datePublished: content.publishedAt,
+  inLanguage: lang,
+  url,
+  mainEntityOfPage: url,
+  ...(content.image && { image: new URL(content.image.src, Astro.site).href }),
+};
 ---
 
-<Layout lang={lang} title={content.title} description={content.description} type="article">
+<Layout lang={lang} title={content.title} description={content.description} image={content.image?.src} type="article" schema={schema}>
   <PageHeader title={content.title} lead={content.description}>
-    <p><time datetime={content.date}>{date}</time> · <a href={localePath("/blog/", lang)}>{blog.back}</a></p>
+    <p><time datetime={content.publishedAt}>{date}</time> · <a href={localePath("/blog/", lang)}>{strings.allPosts}</a></p>
   </PageHeader>
-  <Prose paragraphs={content.body} />
+  <Prose body={content.body} />
 </Layout>

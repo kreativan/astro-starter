@@ -2,19 +2,19 @@
 import { SITE_NAME } from "astro:env/server";
 import { localePath } from "@src/lib/i18n";
 
-const { lang, site, footer } = Astro.props;
+const { lang, site, strings, menu } = Astro.props;
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-border py-8 text-sm text-muted-foreground">
   <div class="container">
-    <p>&copy; {year} {site.name || SITE_NAME}. {footer.rights}</p>
-    {footer.links.length > 0 && (
+    <p>&copy; {year} {site.name || SITE_NAME}. {strings.rights}</p>
+    {menu.items.length > 0 && (
       <ul class="mt-4 flex flex-wrap gap-4">
-        {footer.links.map((link: any) => (
+        {menu.items.map((link: any) => (
           <li>
-            <a href={localePath(link.href, lang)}>{link.label}</a>
+            <a href={localePath(link.url, lang)}>{link.label}</a>
           </li>
         ))}
       </ul>

@@ -1,8 +1,0 @@
-{
-  "rights": "All rights reserved.",
-  "links": [
-    { "label": "About", "href": "/about/" },
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "GitHub", "href": "https://github.com/kreativan/astro-starter" }
-  ]
-}

@@ -10,11 +10,12 @@
  *    canonical="https://…/page/" // optional: defaults to the current URL
  *    type="article" // optional: Open Graph type, defaults to "website"
  *    noindex // optional: keep the page out of search engines
+ *    schema={{ "@context": "https://schema.org", "@type": "BlogPosting", ... }} // optional: JSON-LD
  * />
  *
  * Absolute URLs are built from SITE_URL. Site name and fallbacks come from
  * SITE_NAME, SITE_DESCRIPTION and SITE_IMAGE (see .env.example). Layout
- * passes the per-language name and description from content/global/.
+ * passes the per-language name and description from src/content/site/.
  * Adds hreflang links when there is more than one language.
  */
 
@@ -29,7 +30,11 @@ const {
   canonical,
   type = "website",
   noindex = false,
+  schema,
 } = Astro.props;
+
+// JSON-LD, with "<" escaped so content can't close the <script> tag.
+const jsonLd = schema && JSON.stringify(schema).replace(/</g, "\\u003c");
 
 const base = Astro.site ?? Astro.url;
 const pageTitle =
@@ -78,3 +83,5 @@ const alternates =
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+
+{jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}

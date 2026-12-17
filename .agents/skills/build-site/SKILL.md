@@ -53,7 +53,7 @@ If the mode, page list or content is unclear, ask before building.
 
 - Fill in `.env` (see `.env.example`): `SITE_URL`, `SITE_LANG`, `SITE_IMAGE`.
   Add new vars to the `env.schema` in `astro.config.mjs` and to `.env.example`.
-- Write the site name and description in `src/content/global/<lang>/site.json`,
+- Write the site name and description in `src/content/site/<lang>.json`,
   per language. `SITE_NAME` and `SITE_DESCRIPTION` in `.env` are only fallbacks:
   leave them matching the default language or empty.
 - Set the languages in `src/data/languages.json` and give each one a folder in
@@ -66,7 +66,8 @@ If the mode, page list or content is unclear, ask before building.
     `src/content.config.js`, `src/pages/[...lang]/blog/` and the blog views.
   - Languages: the `bg` entry in `languages.json` and every `bg` folder in
     `src/content/`.
-  - Menu and footer links to removed pages, in every language.
+  - Links to removed pages in `menus/<lang>/main.json` and `footer.json`, in every language.
+  - Section schemas in `src/lib/schemas.js` and `strings/<lang>.json` labels the site no longer uses.
   - Keep `ui/` components the new site still uses; delete the rest.
 - Replace `public/favicon.svg` and `public/favicon.ico` if the brand has its own.
 - Put the default social image (1200×630) in `public/og/` and point
@@ -110,14 +111,18 @@ about/    ...
 - One component per section. A section with subcomponents gets a folder.
 - A piece used in two or more sections, or on two or more pages, goes in `ui/`.
 - Repeated items are an array in the page's JSON, rendered with `.map()`.
+- Each section is an entry in the page's `sections` list, with a `type` and a
+  schema in `src/lib/schemas.js`. Keep its fields flat (content-structure
+  skill, shape rules).
 
 ## 6. Build page by page
 
 - Each page is content in `src/content/pages/<lang>/`, a controller in
-  `src/pages/[...lang]/` and a view in `src/templates/`. Sections get their
-  content through props. A new collection is registered in
+  `src/pages/[...lang]/` and a view in `src/templates/`. Controllers load it
+  with `src/lib/content.js`; sections get their content through props. A new
+  collection gets a schema in `src/lib/schemas.js` and a line in
   `src/content.config.js`.
-- Write `meta.title` and `meta.description` in the page's JSON, for every
+- Write `title` and `description` in the page's JSON, for every
   language. The view passes them, and `image` where it makes sense, to
   `<Layout>`. Do not add meta tags anywhere else.
 - Forms use the [submito](../submito/SKILL.md) skill.
@@ -140,13 +145,13 @@ about/    ...
 - [ ] Mode identified; `frontend-design` used only for from-scratch builds
 - [ ] Page list confirmed with the user
 - [ ] Languages and the default language confirmed with the user
-- [ ] `.env`, `.env.example` and `env.schema` agree; name and description in `site.json`
+- [ ] `.env`, `.env.example` and `env.schema` agree; name and description in `site/<lang>.json`
 - [ ] Demo content the site doesn't use is removed: pages, blog, `bg`, menu links
 - [ ] Original assets reused (convert / example); nothing redrawn
 - [ ] Tokens live in `@theme` in `src/assets/css/global.css`; no repeated arbitrary values
 - [ ] Every section is its own component, in the right folder
-- [ ] All copy is in `src/content/`, for every language
-- [ ] Every page has `meta.title` and `meta.description` in its JSON, in every language
+- [ ] All copy is in `src/content/`, for every language; editable content in `site`, `menus`, `pages` or a collection, fixed labels in `strings`
+- [ ] Every page has `title` and `description` in its JSON, in every language
 - [ ] on-page-seo checks pass
 - [ ] Placeholders listed for the user
 - [ ] `npm run check` and `astro build` pass; pages checked in the browser

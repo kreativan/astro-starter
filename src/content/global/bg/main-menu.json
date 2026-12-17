@@ -1,9 +1,0 @@
-{
-  "label": "Главно меню",
-  "languageLabel": "Език",
-  "items": [
-    { "label": "Начало", "href": "/" },
-    { "label": "За нас", "href": "/about/" },
-    { "label": "Блог", "href": "/blog/" }
-  ]
-}

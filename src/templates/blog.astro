@@ -1,12 +1,13 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
+import Sections from "@src/components/ui/Sections.astro";
 import PageHeader from "@src/components/ui/PageHeader.astro";
 import PostList from "@src/components/blog/PostList.astro";
 
-const { lang, content, posts } = Astro.props;
+const { lang, content, posts, strings } = Astro.props;
 ---
 
-<Layout lang={lang} title={content.meta.title} description={content.meta.description}>
-  <PageHeader {...content.header} />
-  <PostList posts={posts} lang={lang} readMore={content.readMore} />
+<Layout lang={lang} title={content.title} description={content.description} image={content.image?.src}>
+  <Sections sections={content.sections} components={{ pageHeader: PageHeader }} lang={lang} />
+  <PostList posts={posts} lang={lang} readMore={strings.readMore} />
 </Layout>

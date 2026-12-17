@@ -1,12 +1,12 @@
 ---
 import Layout from "@src/layouts/Layout.astro";
+import Sections from "@src/components/ui/Sections.astro";
 import PageHeader from "@src/components/ui/PageHeader.astro";
 import Prose from "@src/components/ui/Prose.astro";
 
 const { lang, content } = Astro.props;
 ---
 
-<Layout lang={lang} title={content.meta.title} description={content.meta.description}>
-  <PageHeader {...content.header} />
-  <Prose paragraphs={content.body} />
+<Layout lang={lang} title={content.title} description={content.description} image={content.image?.src}>
+  <Sections sections={content.sections} components={{ pageHeader: PageHeader, prose: Prose }} lang={lang} />
 </Layout>

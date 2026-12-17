@@ -2,13 +2,13 @@
 import { SITE_NAME } from "astro:env/server";
 import { LANGUAGES, localePath, switchLang } from "@src/lib/i18n";
 
-const { lang, site, menu } = Astro.props;
+const { lang, site, strings, menu } = Astro.props;
 const trim = (path: string) => path.replace(/\/$/, "") || "/";
 
 const items = menu.items.map((item: any) => {
-  const href = localePath(item.href, lang);
+  const href = localePath(item.url, lang);
   return {
-    ...item,
+    label: item.label,
     href,
     current: trim(href) === trim(Astro.url.pathname) ? "page" : undefined,
   };
@@ -25,7 +25,7 @@ const languages = LANGUAGES.map(({ code, name }) => ({
   class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-background focus:px-4 focus:py-2"
   href="#main"
 >
-  {site.skipLink}
+  {strings.skipLink}
 </a>
 
 <header class="border-b border-border">
@@ -34,7 +34,7 @@ const languages = LANGUAGES.map(({ code, name }) => ({
       {site.name || SITE_NAME}
     </a>
     <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
-      <nav aria-label={menu.label}>
+      <nav aria-label={strings.mainMenu}>
         <ul class="flex flex-wrap items-center gap-4">
           {items.map((item: any) => (
             <li>
@@ -46,7 +46,7 @@ const languages = LANGUAGES.map(({ code, name }) => ({
         </ul>
       </nav>
       {languages.length > 1 && (
-        <nav class="border-l border-border pl-8" aria-label={menu.languageLabel}>
+        <nav class="border-l border-border pl-8" aria-label={strings.language}>
           <ul class="flex flex-wrap items-center gap-4">
             {languages.map((l) => (
               <li>

@@ -11,21 +11,22 @@
  *    scripts={["/js/one.js"]}     // files in public/, loaded with defer
  *    styles={["/css/one.css"]}    // files in public/
  *    noindex
+ *    schema={schema}              // schema.org JSON-LD object
  * >
  *    <Hero />
  * </Layout>
  *
- * title, description, image, canonical, type and noindex are passed to Meta.astro.
+ * title, description, image, canonical, type, noindex and schema are passed to Meta.astro.
  */
 
 import "@src/assets/css/global.css";
-import { getEntry } from "astro:content";
 import { Font } from "astro:assets";
 
 import Meta from "@src/components/global/Meta.astro";
 import Header from "@src/components/global/Header.astro";
 import Footer from "@src/components/global/Footer.astro";
 import { DEFAULT_LANG } from "@src/lib/i18n";
+import { getMenu, getSite, getStrings } from "@src/lib/content";
 
 const {
   lang = DEFAULT_LANG,
@@ -37,15 +38,15 @@ const {
   scripts = [],
   styles = [],
   noindex,
+  schema,
 } = Astro.props;
 
-const [site, menu, footer] = (
-  await Promise.all([
-    getEntry("global", `${lang}/site`),
-    getEntry("global", `${lang}/main-menu`),
-    getEntry("global", `${lang}/footer`),
-  ])
-).map((entry) => entry?.data);
+const [site, strings, mainMenu, footerMenu] = await Promise.all([
+  getSite(lang),
+  getStrings(lang),
+  getMenu("main", lang),
+  getMenu("footer", lang),
+]);
 ---
 
 <html lang={lang}>
@@ -62,6 +63,7 @@ const [site, menu, footer] = (
       canonical={canonical}
       type={type}
       noindex={noindex}
+      schema={schema}
     />
 
     {styles.map((style: string) => (
@@ -72,10 +74,10 @@ const [site, menu, footer] = (
     ))}
   </head>
   <body>
-    <Header lang={lang} site={site} menu={menu} />
+    <Header lang={lang} site={site} strings={strings} menu={mainMenu} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} site={site} footer={footer} />
+    <Footer lang={lang} site={site} strings={strings} menu={footerMenu} />
   </body>
 </html>

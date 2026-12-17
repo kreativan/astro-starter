@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "label": "За нас",
+      "url": "/about/"
+    },
+    {
+      "label": "Блог",
+      "url": "/blog/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/kreativan/astro-starter"
+    }
+  ]
+}

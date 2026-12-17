@@ -1,13 +1,14 @@
 ---
 // Controller: loads the content for the language and hands it to the template.
-import { getEntry } from "astro:content";
 import Template from "@src/templates/home.astro";
+import { getPage, notFound } from "@src/lib/content";
 import { DEFAULT_LANG, langPaths } from "@src/lib/i18n";
 
 export const getStaticPaths = langPaths;
 
 const { lang = DEFAULT_LANG } = Astro.params;
-const page = await getEntry("pages", `${lang}/home`);
+const page = await getPage("home", lang);
+if (!page) return notFound(Astro);
 ---
 
-<Template lang={lang} content={page?.data} />
+<Template lang={lang} content={page} />

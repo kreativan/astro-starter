@@ -1,20 +1,14 @@
 ---
-// Controller: one blog post. One path per post file (blog/<lang>/<slug>.json).
-import { getCollection, getEntry } from "astro:content";
+// Controller: one blog post (blog/<lang>/<slug>.json).
 import Template from "@src/templates/blog-post.astro";
+import { entryPaths, getEntryBySlug, getStrings, notFound } from "@src/lib/content";
 import { DEFAULT_LANG } from "@src/lib/i18n";
 
-export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => {
-    const [lang, slug] = post.id.split("/");
-    return { params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug }, props: { post } };
-  });
-}
+export const getStaticPaths = () => entryPaths("blog");
 
-const { lang = DEFAULT_LANG } = Astro.params;
-const { post } = Astro.props;
-const blog = await getEntry("pages", `${lang}/blog`);
+const { lang = DEFAULT_LANG, slug } = Astro.params;
+const [post, strings] = await Promise.all([getEntryBySlug("blog", slug, lang), getStrings(lang)]);
+if (!post) return notFound(Astro);
 ---
 
-<Template lang={lang} content={post.data} blog={blog?.data} />
+<Template lang={lang} content={post} strings={strings} />
