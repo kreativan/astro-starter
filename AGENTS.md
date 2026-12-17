@@ -20,20 +20,17 @@ To build a site from scratch, from an example, or by converting an existing site
 
 ## Environment
 
-Site settings come from `.env` (see `.env.example`). Never commit `.env`.
+Deploy settings come from `.env` (see `.env.example`). Never commit `.env`. Site name, description and default social image are content: they live in `src/content/site/<lang>.json`, per language, not in `.env`.
 
 | Variable | Used for |
 |----------|----------|
 | `SITE_URL` | `site` in `astro.config.mjs`: canonical URLs, Open Graph URLs, sitemap |
 | `SITE_LANG` | Default language, served at `/`. Defaults to `en` |
-| `SITE_NAME` | Page titles (`Page \| Site name`), `og:site_name`, header, footer |
-| `SITE_DESCRIPTION` | Fallback meta description |
-| `SITE_IMAGE` | Fallback social image (path in `public/` or absolute URL) |
 | `ASTRO_SSR` | `1` = SSR with the Node adapter, `0` = static build |
 
-- Read site settings in components with `import { SITE_NAME } from "astro:env/server"`.
-- A new variable goes in `env.schema` in `astro.config.mjs` and in `.env.example`.
-- `name` and `description` in `src/content/site/<lang>.json` override `SITE_NAME` and `SITE_DESCRIPTION`.
+- Read env variables in components with `import { SITE_LANG } from "astro:env/server"`.
+- A new variable goes in `env.schema` in `astro.config.mjs` and in `.env.example`. Only deploy settings (URLs, endpoints, keys, build mode) go in `.env`; anything a visitor reads goes in `src/content/`.
+- `src/content/site/<lang>.json` holds `name` (page titles, `og:site_name`, header, footer), `description` (fallback meta description) and optional `image` (fallback social image: a path in `public/` or an absolute URL).
 
 ## Content
 

@@ -57,9 +57,9 @@ const [site, strings, mainMenu, footerMenu] = await Promise.all([
 
     <Meta
       title={title}
-      description={description || site.description || undefined}
-      siteName={site.name || undefined}
-      image={image}
+      description={description || site.description}
+      siteName={site.name}
+      image={image || site.image}
       canonical={canonical}
       type={type}
       noindex={noindex}

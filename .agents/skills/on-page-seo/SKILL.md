@@ -20,10 +20,10 @@ and `src/components/global/Meta.astro`.
 | Piece | Where | Source |
 |-------|-------|--------|
 | `<title>` as `Page \| Site name` | `Meta.astro` | `title` in the page JSON, `name` in `site/<lang>.json` |
-| Meta description | `Meta.astro` | `description` in the page JSON, else in `site/<lang>.json`, else `SITE_DESCRIPTION` |
+| Meta description | `Meta.astro` | `description` in the page JSON, else in `site/<lang>.json` |
 | Canonical URL | `Meta.astro` | `SITE_URL` + the path |
 | `hreflang` + `x-default` | `Meta.astro` | `src/data/languages.json`, once there are two |
-| Open Graph + Twitter card | `Meta.astro` | title, description, `image` prop, else `SITE_IMAGE` |
+| Open Graph + Twitter card | `Meta.astro` | title, description, `image` prop, else `image` in `site/<lang>.json` |
 | `robots` meta | `Meta.astro` | `noindex` prop on `<Layout>` |
 | `<html lang>` | `Layout.astro` | the route's language |
 | JSON-LD | `Meta.astro` | `schema` prop on `<Layout>`; blog posts already send `BlogPosting` |
@@ -66,7 +66,8 @@ words, no hype.
 
 ## 3. Social images
 
-- Default: a 1200×630 image in `public/og/`, set as `SITE_IMAGE`.
+- Default: a 1200×630 image in `public/og/`, set as `image` in `site/<lang>.json`
+  (one per language if the image has text on it).
 - Per page: `<Layout image="/og/pricing.jpg">`, or an image imported from
   `src/assets/`. Pages and blog posts can store
   `"image": { "src": "/og/my-post.jpg", "alt": "..." }` in their JSON; the

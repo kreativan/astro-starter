@@ -62,6 +62,7 @@ export const page = z.strictObject({
 export const site = z.strictObject({
   name: z.string(),
   description: z.string(),
+  image: z.string().optional(),
 });
 
 /** src/content/menus/<lang>/<menu>.json */

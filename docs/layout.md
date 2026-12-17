@@ -23,7 +23,7 @@ It renders:
 | `lang` | `DEFAULT_LANG` | Page language: `<html lang>` and which content the header and footer load |
 | `title` | site name | Page title. Shown as `Title \| Site name`. Empty: the site name alone (home page) |
 | `description` | site description | Meta description, Open Graph and Twitter description |
-| `image` | `SITE_IMAGE` | Social image: a path in `public/`, an absolute URL, or an image imported from `src/` |
+| `image` | site image | Social image: a path in `public/`, an absolute URL, or an image imported from `src/` |
 | `type` | `"website"` | Open Graph type. Use `"article"` for blog posts |
 | `canonical` | current URL | Canonical URL. Set it only when the page is a copy of another |
 | `noindex` | `false` | Keeps the page out of search engines and out of `hreflang` links |
@@ -57,11 +57,11 @@ It renders:
 
 Absolute URLs are built from `SITE_URL`. Fallbacks, in order:
 
-| Value | Page | Then | Then |
-|-------|------|------|------|
-| Site name | | `name` in `site/<lang>.json` | `SITE_NAME` |
-| Description | `description` prop | `description` in `site/<lang>.json` | `SITE_DESCRIPTION` |
-| Image | `image` prop | | `SITE_IMAGE` |
+| Value | Page | Then |
+|-------|------|------|
+| Site name | | `name` in `site/<lang>.json` |
+| Description | `description` prop | `description` in `site/<lang>.json` |
+| Image | `image` prop | `image` in `site/<lang>.json` |
 
 Don't add `<title>`, meta, Open Graph, JSON-LD or favicon tags anywhere else: set them through `Layout`.
 

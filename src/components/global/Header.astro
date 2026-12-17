@@ -1,5 +1,4 @@
 ---
-import { SITE_NAME } from "astro:env/server";
 import { LANGUAGES, localePath, switchLang } from "@src/lib/i18n";
 
 const { lang, site, strings, menu } = Astro.props;
@@ -31,7 +30,7 @@ const languages = LANGUAGES.map(({ code, name }) => ({
 <header class="border-b border-border">
   <div class="container flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
     <a class="font-bold text-foreground no-underline" href={localePath("/", lang)}>
-      {site.name || SITE_NAME}
+      {site.name}
     </a>
     <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
       <nav aria-label={strings.mainMenu}>

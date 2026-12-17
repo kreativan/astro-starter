@@ -92,7 +92,7 @@ https://docs.emdashcms.com/reference/field-types/.
 | Array of flat items | `repeater` with `subFields` |
 | `publishedAt` | The entry's own publish date (EmDash's `published_at`), not a field |
 | `menus/<lang>/<menu>.json` | `menus` in the seed, name = `<menu>` (`main`, `footer`), per locale |
-| `site/<lang>.json` | `settings`: `title`, `tagline`. Settings are one set for all languages |
+| `site/<lang>.json` | `settings`: `title`, `tagline`, and `image` as the default social image. Settings are one set for all languages |
 | `strings/<lang>.json` | Not imported. Stays JSON |
 
 Translations: each language is its own entry, linked to the default-language

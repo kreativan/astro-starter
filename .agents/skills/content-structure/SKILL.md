@@ -21,7 +21,7 @@ that stays true.
 
 ```
 src/content/
-  site/<lang>.json                name, description
+  site/<lang>.json                name, description, image?   (image: default social image path)
   strings/<lang>.json                  fixed interface text: skipLink, mainMenu, language, rights, readMore, ...
   menus/<lang>/<menu>.json        items[{ label, url }]       (main, footer)
   pages/<lang>/<page>.json        title, description, image?, sections[]

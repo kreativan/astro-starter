@@ -38,9 +38,6 @@ export default defineConfig({
   env: {
     schema: {
       SITE_LANG: envField.string({ context: 'server', access: 'public', default: 'en' }),
-      SITE_NAME: envField.string({ context: 'server', access: 'public', default: 'Agentic Astro Website' }),
-      SITE_DESCRIPTION: envField.string({ context: 'server', access: 'public', default: '' }),
-      SITE_IMAGE: envField.string({ context: 'server', access: 'public', default: '' }),
     },
   },
 

@@ -13,20 +13,18 @@
  *    schema={{ "@context": "https://schema.org", "@type": "BlogPosting", ... }} // optional: JSON-LD
  * />
  *
- * Absolute URLs are built from SITE_URL. Site name and fallbacks come from
- * SITE_NAME, SITE_DESCRIPTION and SITE_IMAGE (see .env.example). Layout
- * passes the per-language name and description from src/content/site/.
+ * Absolute URLs are built from SITE_URL. Layout passes the site name and the
+ * fallback description and image from src/content/site/<lang>.json.
  * Adds hreflang links when there is more than one language.
  */
 
-import { SITE_NAME, SITE_DESCRIPTION, SITE_IMAGE } from "astro:env/server";
 import { DEFAULT_LANG, LANGUAGE_CODES, switchLang } from "@src/lib/i18n";
 
 const {
   title,
-  siteName = SITE_NAME,
-  description = SITE_DESCRIPTION,
-  image = SITE_IMAGE,
+  siteName,
+  description,
+  image,
   canonical,
   type = "website",
   noindex = false,

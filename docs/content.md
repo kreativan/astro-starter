@@ -15,7 +15,7 @@ src/content/
 
 | Folder | Holds |
 |--------|-------|
-| `site/` | Site name and description. They override `SITE_NAME` and `SITE_DESCRIPTION` from `.env` |
+| `site/` | Site `name`, `description` and optional default social `image` (a path in `public/` or a URL, ideally 1200×630) |
 | `strings/` | Labels the design needs. Not content an editor changes |
 | `menus/` | Link lists: `{ "items": [{ "label": "About", "url": "/about/" }] }` |
 | `pages/` | Each page's meta and sections |

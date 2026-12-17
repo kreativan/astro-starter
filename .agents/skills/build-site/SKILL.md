@@ -51,11 +51,11 @@ If the mode, page list or content is unclear, ask before building.
 
 ## 3. Set up the project
 
-- Fill in `.env` (see `.env.example`): `SITE_URL`, `SITE_LANG`, `SITE_IMAGE`.
-  Add new vars to the `env.schema` in `astro.config.mjs` and to `.env.example`.
-- Write the site name and description in `src/content/site/<lang>.json`,
-  per language. `SITE_NAME` and `SITE_DESCRIPTION` in `.env` are only fallbacks:
-  leave them matching the default language or empty.
+- Fill in `.env` (see `.env.example`): `SITE_URL`, `SITE_LANG`, `ASTRO_SSR`.
+  `.env` is for deploy settings only. Add new ones (form endpoints, keys) to
+  the `env.schema` in `astro.config.mjs` and to `.env.example`.
+- Write the site `name`, `description` and default social `image` in
+  `src/content/site/<lang>.json`, per language. Never in `.env`.
 - Set the languages in `src/data/languages.json` and give each one a folder in
   every `src/content/` collection.
 - **Remove the demo content** the site doesn't use:
@@ -70,8 +70,8 @@ If the mode, page list or content is unclear, ask before building.
   - Section schemas in `src/lib/schemas.js` and `strings/<lang>.json` labels the site no longer uses.
   - Keep `ui/` components the new site still uses; delete the rest.
 - Replace `public/favicon.svg` and `public/favicon.ico` if the brand has its own.
-- Put the default social image (1200×630) in `public/og/` and point
-  `SITE_IMAGE` to it.
+- Put the default social image (1200×630) in `public/og/` and set it as
+  `image` in every `site/<lang>.json`.
 
 ## 4. Design tokens and assets
 
@@ -145,7 +145,7 @@ about/    ...
 - [ ] Mode identified; `frontend-design` used only for from-scratch builds
 - [ ] Page list confirmed with the user
 - [ ] Languages and the default language confirmed with the user
-- [ ] `.env`, `.env.example` and `env.schema` agree; name and description in `site/<lang>.json`
+- [ ] `.env`, `.env.example` and `env.schema` agree; name, description and image in `site/<lang>.json`
 - [ ] Demo content the site doesn't use is removed: pages, blog, `bg`, menu links
 - [ ] Original assets reused (convert / example); nothing redrawn
 - [ ] Tokens live in `@theme` in `src/assets/css/global.css`; no repeated arbitrary values

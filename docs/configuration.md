@@ -4,15 +4,12 @@
 
 ## Environment variables
 
-Set in `.env` (see `.env.example`).
+Set in `.env` (see `.env.example`). Only deploy settings go here; the site name, description and social image are in `src/content/site/<lang>.json`.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SITE_URL` | `http://localhost:4321` | Production URL, for canonical URLs, Open Graph and the sitemap |
 | `SITE_LANG` | `en` | Default language, served at `/` |
-| `SITE_NAME` | `Agentic Astro Website` | Fallback site name; `site/<lang>.json` overrides it |
-| `SITE_DESCRIPTION` | empty | Fallback meta description |
-| `SITE_IMAGE` | empty | Fallback social image: a path in `public/` or a URL, ideally 1200×630 |
 | `ASTRO_SSR` | `0` | `1` builds for a Node server, `0` builds a static site |
 
 ## Scripts
