@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Creates a new project from the Agentic Astro Website starter.
+ * Creates a new project from the Kreativan Astro Starter.
  *
- *   npx create-agentic-astro-website my-site
- *   npm create agentic-astro-website@latest my-site
+ *   npm create @kreativan/astro my-site
+ *   npx @kreativan/create-astro my-site
  *
  * Options:
  *   --ref <ref>        branch or tag (default: main)
@@ -17,13 +17,14 @@ import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { downloadTemplate } from "giget";
 
-const REPO = "github:kreativan/agentic-astro-website";
+const REPO = "github:kreativan/astro-starter";
 const VERSION = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
 
-const HELP = `create-agentic-astro-website v${VERSION}
+const HELP = `@kreativan/create-astro v${VERSION}
 
 Usage:
-  npx create-agentic-astro-website [folder] [options]
+  npm create @kreativan/astro [folder] -- [options]
+  npx @kreativan/create-astro [folder] [options]
 
 Options:
   --ref <ref>        branch or tag (default: main)
@@ -137,7 +138,7 @@ async function main() {
   if (args.git) {
     const ok = run("git", ["init", "-q"], dir)
       && run("git", ["add", "-A"], dir)
-      && run("git", ["commit", "-q", "-m", "Initial commit from create-agentic-astro-website"], dir);
+      && run("git", ["commit", "-q", "-m", "Initial commit from @kreativan/create-astro"], dir);
     if (!ok) console.warn("  Skipped the initial git commit.");
   }
 

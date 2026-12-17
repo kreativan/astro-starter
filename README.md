@@ -99,7 +99,7 @@ The language switcher and `hreflang` tags pick it up. A missing file fails the b
 ## Create a new site
 
 ```bash
-npx create-agentic-astro-website my-site
+npm create @kreativan/astro my-site
 ```
 
 The command downloads the starter, creates `.env` and installs dependencies. It does not create a Git repository unless you pass `--git`. See [`create/README.md`](create/README.md). The CLI lives in `create/` and is not copied into new projects.

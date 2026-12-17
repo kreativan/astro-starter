@@ -3,6 +3,6 @@
   "links": [
     { "label": "За нас", "href": "/about/" },
     { "label": "Блог", "href": "/blog/" },
-    { "label": "GitHub", "href": "https://github.com/kreativan/agentic-astro-website" }
+    { "label": "GitHub", "href": "https://github.com/kreativan/astro-starter" }
   ]
 }

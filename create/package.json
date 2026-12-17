@@ -1,10 +1,10 @@
 {
-  "name": "create-agentic-astro-website",
+  "name": "@kreativan/create-astro",
   "version": "0.4.0",
-  "description": "Create a new site from the Agentic Astro Website starter: Astro 7, agent-ready AGENTS.md and skills.",
+  "description": "Create a new site from the Kreativan Astro Starter: Astro 7, agent-ready AGENTS.md and skills.",
   "type": "module",
   "bin": {
-    "create-agentic-astro-website": "index.js"
+    "create-astro-starter": "index.js"
   },
   "files": [
     "index.js"
@@ -20,7 +20,7 @@
   "author": "Ivan Milincic",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kreativan/agentic-astro-website.git",
+    "url": "git+https://github.com/kreativan/astro-starter.git",
     "directory": "create"
   },
   "engines": {
@@ -28,5 +28,8 @@
   },
   "dependencies": {
     "giget": "^3.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

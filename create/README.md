@@ -1,11 +1,11 @@
-# create-agentic-astro-website
+# @kreativan/create-astro
 
-Create a new site from the [Agentic Astro Website](https://github.com/kreativan/agentic-astro-website) starter: Astro 7, Tailwind 4, JSON content in two languages, an `AGENTS.md` and agent skills for building, content, SEO, forms and handoff.
+Create a new site from the [Kreativan Astro Starter](https://github.com/kreativan/astro-starter): Astro 7, Tailwind 4, JSON content in two languages, an `AGENTS.md` and agent skills for building, content, SEO, forms and handoff.
 
 ```bash
-npx create-agentic-astro-website my-site
+npm create @kreativan/astro my-site
 # or
-npm create agentic-astro-website@latest my-site
+npx @kreativan/create-astro my-site
 ```
 
 It downloads the starter, sets the package name, creates `.env` from `.env.example`, links `.claude/skills` to `.agents/skills`, and installs dependencies. It does not create a Git repository. Pass `--git` to run `git init` and make the first commit.
