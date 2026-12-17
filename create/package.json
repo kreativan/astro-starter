@@ -1,6 +1,6 @@
 {
   "name": "@kreativan/create-astro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create a new site from the Kreativan Astro Starter: Astro 7, agent-ready AGENTS.md and skills.",
   "type": "module",
   "bin": {
